@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parent Child with CSS</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f3f3f3;
+        padding: 20px;
+        color: #333;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      li {
+        background-color: #ffffff;
+        padding: 10px 15px;
+        margin: 10px 0;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      li:hover {
+        background-color: #e0e0e0;
+      }
+
+      p {
+        background-color: #d1f7d6;
+        padding: 10px;
+        border-left: 4px solid #4caf50;
+        border-radius: 5px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Click Any List Item</h2>
+    <ul>
+      <li>Lorem ipsum dolor sit amet.</li>
+      <li>Consectetur adipisicing elit.</li>
+      <li>Voluptatem eveniet recusandae dolorum.</li>
+      <li>Excepturi vero praesentium pariatur.</li>
+    </ul>
+
+    <script>
+      let listItem = document.querySelectorAll("li");
+      let parent = document.querySelector("ul");
+
+      listItem.forEach(function (li) {
+        li.addEventListener("click", function () {
+          let para = document.createElement("p");
+          para.textContent = "✅ Clicked on: " + li.textContent;
+
+          parent.after(para);
+
+          li.style.color = "blue";
+          if (li.nextElementSibling) {
+            li.nextElementSibling.style.color = "orange";
+          }
+          if (li.previousElementSibling) {
+            li.previousElementSibling.style.color = "green";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
